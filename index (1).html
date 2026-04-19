@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harish S. | Mechatronics Engineer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a12;color:#fff;font-family:'Segoe UI',sans-serif;overflow-x:hidden}
+canvas#bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0}
+.portfolio{position:relative;z-index:1}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 3rem;background:rgba(10,10,18,0.8);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.06);position:sticky;top:0;z-index:100}
+.logo{font-size:1.4rem;font-weight:700;background:linear-gradient(135deg,#7c6dfa,#4ecdc4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:color .3s}
+.nav-links a:hover{color:#7c6dfa}
+.hero{min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative}
+.hero-content{max-width:700px}
+.hero-badge{display:inline-block;padding:.4rem 1.2rem;background:rgba(124,109,250,0.15);border:1px solid rgba(124,109,250,0.3);border-radius:999px;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#a89bf9;margin-bottom:1.5rem}
+.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;line-height:1.1;margin-bottom:1rem;background:linear-gradient(135deg,#fff 40%,#7c6dfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:1.15rem;color:rgba(255,255,255,0.5);line-height:1.7;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{padding:.8rem 2rem;background:linear-gradient(135deg,#7c6dfa,#4ecdc4);border:none;border-radius:8px;color:#fff;font-size:.9rem;font-weight:600;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,109,250,.4)}
+.btn-outline{padding:.8rem 2rem;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:8px;color:rgba(255,255,255,.7);font-size:.9rem;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-outline:hover{border-color:#7c6dfa;color:#7c6dfa}
+.float-cards{display:flex;gap:1rem;justify-content:center;margin-top:3rem;flex-wrap:wrap}
+.float-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:.8rem 1.4rem;font-size:.78rem;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:.5rem}
+.float-card span{color:#7c6dfa;font-size:1rem}
+section{padding:5rem 2rem;max-width:1100px;margin:0 auto}
+.section-label{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#7c6dfa;margin-bottom:.5rem}
+.section-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;color:#fff;margin-bottom:3rem;line-height:1.2}
+.section-title span{background:linear-gradient(135deg,#7c6dfa,#4ecdc4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+@media(max-width:640px){.about-grid{grid-template-columns:1fr}.nav-links{gap:1rem}.nav-links a{font-size:.7rem}}
+.about-avatar{width:260px;height:260px;border-radius:24px;background:linear-gradient(135deg,rgba(124,109,250,.3),rgba(78,205,196,.2));border:1px solid rgba(124,109,250,.3);display:flex;align-items:center;justify-content:center;margin:0 auto;position:relative}
+.initials{font-size:4rem;font-weight:800;background:linear-gradient(135deg,#7c6dfa,#4ecdc4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.about-text p{color:rgba(255,255,255,.65);line-height:1.8;margin-bottom:1rem;font-size:.95rem}
+.info-pills{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.pill{padding:.35rem .9rem;background:rgba(124,109,250,.12);border:1px solid rgba(124,109,250,.25);border-radius:6px;font-size:.75rem;color:#a89bf9}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.skill-category{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:1.5rem}
+.skill-category h4{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:#7c6dfa;margin-bottom:1.2rem}
+.skill-item{margin-bottom:1rem}
+.skill-header{display:flex;justify-content:space-between;margin-bottom:.4rem;font-size:.82rem;color:rgba(255,255,255,.7)}
+.skill-bar{height:4px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+.skill-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,#7c6dfa,#4ecdc4);transition:width 1.2s ease}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem}
+.project-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:1.8rem;transition:transform .3s,border-color .3s,box-shadow .3s}
+.project-card:hover{transform:translateY(-6px);border-color:rgba(124,109,250,.4);box-shadow:0 16px 40px rgba(124,109,250,.15)}
+.project-icon{width:48px;height:48px;background:linear-gradient(135deg,rgba(124,109,250,.3),rgba(78,205,196,.2));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.2rem}
+.project-card h3{font-size:1.05rem;font-weight:600;margin-bottom:.6rem;color:#fff}
+.project-card p{font-size:.83rem;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:1.2rem}
+.project-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{padding:.25rem .7rem;background:rgba(78,205,196,.1);border:1px solid rgba(78,205,196,.2);border-radius:4px;font-size:.7rem;color:#4ecdc4}
+.project-result{margin-top:1rem;padding:.8rem;background:rgba(78,205,196,.06);border-left:2px solid #4ecdc4;border-radius:0 6px 6px 0;font-size:.78rem;color:rgba(255,255,255,.55);line-height:1.6}
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,#7c6dfa,#4ecdc4,transparent)}
+.tl-item{position:relative;margin-bottom:2.5rem}
+.tl-dot{position:absolute;left:-2.35rem;top:.25rem;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#7c6dfa,#4ecdc4);border:2px solid #0a0a12}
+.tl-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:1.4rem}
+.tl-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem;margin-bottom:.6rem}
+.tl-role{font-size:.95rem;font-weight:600;color:#fff}
+.tl-company{font-size:.82rem;color:#7c6dfa;margin-bottom:.3rem}
+.tl-date{font-size:.72rem;color:rgba(255,255,255,.35);padding:.2rem .7rem;background:rgba(255,255,255,.05);border-radius:4px}
+.tl-desc{font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.7}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.cert-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:1.2rem 1.4rem;display:flex;align-items:flex-start;gap:1rem;transition:border-color .3s}
+.cert-card:hover{border-color:rgba(124,109,250,.35)}
+.cert-icon{width:40px;height:40px;min-width:40px;border-radius:10px;background:linear-gradient(135deg,rgba(124,109,250,.25),rgba(78,205,196,.15));display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.cert-name{font-size:.85rem;font-weight:600;color:#fff;margin-bottom:.3rem}
+.cert-issuer{font-size:.75rem;color:rgba(255,255,255,.4)}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+.contact-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:1.5rem;text-align:center;transition:all .3s;cursor:pointer;text-decoration:none;display:block}
+.contact-card:hover{border-color:rgba(124,109,250,.4);transform:translateY(-4px)}
+.contact-card .icon{font-size:1.8rem;margin-bottom:.8rem}
+.contact-card h4{font-size:.9rem;font-weight:600;color:#fff;margin-bottom:.4rem}
+.contact-card p{font-size:.8rem;color:rgba(255,255,255,.45)}
+footer{text-align:center;padding:3rem 2rem;border-top:1px solid rgba(255,255,255,.06);color:rgba(255,255,255,.25);font-size:.78rem}
+footer span{color:#7c6dfa}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="portfolio">
+
+<nav>
+  <div class="logo">Harish S.</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-content reveal">
+    <div class="hero-badge">&#9679; Available for Opportunities</div>
+    <h1>Harish S.</h1>
+    <p class="hero-sub">Mechatronics Engineer &bull; Robotics &amp; Automation Enthusiast<br>Bridging mechanical systems, electronics &amp; intelligent software</p>
+    <div class="hero-btns">
+      <a href="#projects"><button class="btn-primary">View Projects</button></a>
+      <a href="#contact"><button class="btn-outline">Get In Touch</button></a>
+    </div>
+    <div class="float-cards">
+      <div class="float-card"><span>&#9881;</span> Mechatronics Engineering</div>
+      <div class="float-card"><span>&#128200;</span> CGPA 7.2 &bull; SKCET</div>
+      <div class="float-card"><span>&#128205;</span> Coimbatore, India</div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="reveal">
+    <div class="section-label">Who I Am</div>
+    <div class="section-title">About <span>Me</span></div>
+  </div>
+  <div class="about-grid reveal">
+    <div style="text-align:center">
+      <div class="about-avatar"><div class="initials">HS</div></div>
+    </div>
+    <div class="about-text">
+      <p>I am a BE Mechatronics Engineering student at Sri Krishna College of Engineering and Technology, Coimbatore, with a passion for designing intelligent systems at the intersection of mechanical engineering, electronics, and software.</p>
+      <p>My academic journey has given me a strong foundation in robotics, automation, embedded systems, and IoT. I thrive in environments where I can combine hands-on hardware skills with programming to build real-world solutions.</p>
+      <p>From fabricating a self-balancing IoT robot to gaining practical experience at ITC Limited, I continuously seek opportunities to apply and expand my engineering knowledge.</p>
+      <div class="info-pills">
+        <div class="pill">Python</div><div class="pill">C++</div><div class="pill">AutoCAD</div>
+        <div class="pill">SolidWorks</div><div class="pill">Arduino</div><div class="pill">IoT</div>
+        <div class="pill">Robotics</div><div class="pill">Embedded Systems</div><div class="pill">Blender</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="reveal">
+    <div class="section-label">Capabilities</div>
+    <div class="section-title">Technical <span>Skills</span></div>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-category">
+      <h4>Programming Languages</h4>
+      <div class="skill-item"><div class="skill-header"><span>Python</span><span>75%</span></div><div class="skill-bar"><div class="skill-fill" style="width:0" data-w="75%"></div></div></div>
+      <div class="skill-item"><div class="skill-header"><span>C++</span><span>65%</span></div><div class="skill-bar"><div class="skill-fill" style="width:0" data-w="65%"></div></div></div>
+      <div class="skill-item"><div class="skill-header"><span>HTML</span><span>55%</span></div><div class="skill-bar"><div class="skill-fill" style="width:0" data-w="55%"></div></div></div>
+    </div>
+    <div class="skill-category">
+      <h4>Design & Modelling</h4>
+      <div class="skill-item"><div class="skill-header"><span>AutoCAD</span><span>80%</span></div><div class="skill-bar"><div class="skill-fill" style="width:0" data-w="80%"></div></div></div>
+      <div class="skill-item"><div class="skill-header"><span>SolidWorks</span><span>75%</span></div><div class="skill-bar"><div class="skill-fill" style="width:0" data-w="75%"></div></div></div>
+      <div class="skill-item"><div class="skill-header"><span>Blender</span><span>60%</span></div><div class="skill-bar"><div class="skill-fill" style="width:0" data-w="60%"></div></div></div>
+    </div>
+    <div class="skill-category">
+      <h4>Embedded & IoT</h4>
+      <div class="skill-item"><div class="skill-header"><span>Arduino UNO</span><span>78%</span></div><div class="skill-bar"><div class="skill-fill" style="width:0" data-w="78%"></div></div></div>
+      <div class="skill-item"><div class="skill-header"><span>Sensor Integration</span><span>72%</span></div><div class="skill-bar"><div class="skill-fill" style="width:0" data-w="72%"></div></div></div>
+      <div class="skill-item"><div class="skill-header"><span>Proteus</span><span>45%</span></div><div class="skill-bar"><div class="skill-fill" style="width:0" data-w="45%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="reveal">
+    <div class="section-label">What I've Built</div>
+    <div class="section-title">Featured <span>Projects</span></div>
+  </div>
+  <div class="projects-grid reveal">
+    <div class="project-card">
+      <div class="project-icon">&#129302;</div>
+      <h3>Smart Two-Wheeled Self-Balancing Robot</h3>
+      <p>Developed a self-balancing robot that maintains dynamic stability using real-time sensor feedback and PID control algorithms, enhanced with IoT for remote monitoring and control.</p>
+      <div class="project-tags">
+        <div class="tag">Arduino UNO</div><div class="tag">MPU6050</div><div class="tag">L298N</div><div class="tag">IoT</div><div class="tag">PID Control</div>
+      </div>
+      <div class="project-result">&#10003; Successfully maintains balance with IoT-based remote control — surpassing existing manual-only models.</div>
+    </div>
+    <div class="project-card">
+      <div class="project-icon">&#9881;</div>
+      <h3>Industrial Machine Calibration & Inspection</h3>
+      <p>Applied hands-on expertise with Pasaban & Jagaban industrial machines at ITC Limited, performing precision calibration, quality checks, and performance monitoring under real production conditions.</p>
+      <div class="project-tags">
+        <div class="tag">Industrial Machinery</div><div class="tag">Calibration</div><div class="tag">Quality Control</div>
+      </div>
+      <div class="project-result">&#10003; Contributed to maintaining production line efficiency at a Fortune 500 company's PSPD division.</div>
+    </div>
+    <div class="project-card">
+      <div class="project-icon">&#128200;</div>
+      <h3>Product Quality Invigilation System</h3>
+      <p>Implemented systematic product quality checks using pressure and temperature gauges at Jay Yes Enterprises, developing a keen eye for defect identification.</p>
+      <div class="project-tags">
+        <div class="tag">Pressure Gauges</div><div class="tag">Temperature Monitoring</div><div class="tag">QC</div>
+      </div>
+      <div class="project-result">&#10003; Maintained quality standards through systematic monitoring protocols.</div>
+    </div>
+    <div class="project-card">
+      <div class="project-icon">&#128187;</div>
+      <h3>3D Mechanical Modelling Projects</h3>
+      <p>Designed and modelled complex mechanical components using SolidWorks, AutoCAD, and SketchUp, strengthening design-to-manufacture pipeline skills.</p>
+      <div class="project-tags">
+        <div class="tag">SolidWorks</div><div class="tag">AutoCAD</div><div class="tag">SketchUp</div><div class="tag">Blender</div>
+      </div>
+      <div class="project-result">&#10003; Built a strong portfolio of precision mechanical designs for academic and practical applications.</div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="reveal">
+    <div class="section-label">Career Path</div>
+    <div class="section-title">Experience &amp; <span>Education</span></div>
+  </div>
+  <div class="timeline reveal">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-header">
+          <div><div class="tl-role">Machine Technician Intern</div><div class="tl-company">ITC Limited – PSPD Division</div></div>
+          <div class="tl-date">Internship</div>
+        </div>
+        <div class="tl-desc">Operated and maintained Pasaban and Jagaban industrial paper processing machines. Gained real-world exposure to high-precision manufacturing, safety protocols, and production floor operations at one of India's largest FMCG conglomerates.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-header">
+          <div><div class="tl-role">Product Invigilator Intern</div><div class="tl-company">Jay Yes Enterprises</div></div>
+          <div class="tl-date">Internship</div>
+        </div>
+        <div class="tl-desc">Conducted product quality assurance using pressure and temperature measurement instruments. Developed systematic inspection skills and upheld manufacturing standards to ensure consistent product output.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-header">
+          <div><div class="tl-role">BE – Mechatronics Engineering</div><div class="tl-company">Sri Krishna College of Engineering and Technology, Coimbatore</div></div>
+          <div class="tl-date">CGPA: 7.2</div>
+        </div>
+        <div class="tl-desc">Comprehensive degree integrating mechanical engineering, electronics, control systems, robotics, and software. Key coursework: embedded systems, IoT, automation, PLCs, CAD/CAM, fluid mechanics, and signal processing.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-header">
+          <div><div class="tl-role">Higher Secondary (HSC)</div><div class="tl-company">SVGV Matric Higher Secondary School</div></div>
+          <div class="tl-date">75%</div>
+        </div>
+        <div class="tl-desc">Completed higher secondary education with a focus on Science & Mathematics, building the analytical foundation for engineering studies.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="reveal">
+    <div class="section-label">Credentials</div>
+    <div class="section-title">Certifications &amp; <span>Courses</span></div>
+  </div>
+  <div class="cert-grid reveal">
+    <div class="cert-card"><div class="cert-icon">&#127881;</div><div><div class="cert-name">SketchUp: 3D Object Modelling</div><div class="cert-issuer">Coursera</div></div></div>
+    <div class="cert-card"><div class="cert-icon">&#128736;</div><div><div class="cert-name">Software Engineering & Agile Development</div><div class="cert-issuer">Wingspan</div></div></div>
+    <div class="cert-card"><div class="cert-icon">&#129302;</div><div><div class="cert-name">Robotics & Embedded Systems Fundamentals</div><div class="cert-issuer">Self-study + Project work</div></div></div>
+    <div class="cert-card"><div class="cert-icon">&#9881;</div><div><div class="cert-name">Industrial Machine Operations</div><div class="cert-issuer">ITC Limited – On-site training</div></div></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="reveal">
+    <div class="section-label">Let's Connect</div>
+    <div class="section-title">Get In <span>Touch</span></div>
+  </div>
+  <div class="contact-grid reveal">
+    <a class="contact-card" href="mailto:harishpuvi@outlook.com"><div class="icon">&#9993;</div><h4>Email</h4><p>harishpuvi@outlook.com</p></a>
+    <a class="contact-card" href="tel:+916381586051"><div class="icon">&#128222;</div><h4>Phone</h4><p>+91 63815 86051</p></a>
+    <a class="contact-card" href="https://www.linkedin.com/in/Harish3210" target="_blank"><div class="icon">&#128101;</div><h4>LinkedIn</h4><p>linkedin.com/in/Harish3210</p></a>
+    <a class="contact-card" href="https://www.linkedin.com/in/harish-s-66877a2a0" target="_blank"><div class="icon">&#127979;</div><h4>Academic Profile</h4><p>linkedin.com/in/harish-s-66877a2a0</p></a>
+  </div>
+</section>
+
+<footer>
+  <p>Designed &amp; built with passion &bull; <span>Harish S.</span> &bull; Mechatronics Engineer &bull; 2024</p>
+  <p style="margin-top:.5rem">Coimbatore, Tamil Nadu, India</p>
+</footer>
+
+</div>
+
+<script>
+const canvas=document.getElementById('bg');
+const ctx=canvas.getContext('2d');
+let particles=[];
+function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
+resize();window.addEventListener('resize',resize);
+class Particle{
+  constructor(){this.reset()}
+  reset(){this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;this.r=Math.random()*1.5+.5;this.vx=(Math.random()-.5)*.3;this.vy=(Math.random()-.5)*.3;this.a=Math.random()*.4+.1}
+  update(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>canvas.width||this.y<0||this.y>canvas.height)this.reset()}
+  draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=`rgba(124,109,250,${this.a})`;ctx.fill()}
+}
+for(let i=0;i<90;i++)particles.push(new Particle());
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{p.update();p.draw()});
+  particles.forEach((p,i)=>{
+    particles.slice(i+1).forEach(q=>{
+      const d=Math.hypot(p.x-q.x,p.y-q.y);
+      if(d<120){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=`rgba(124,109,250,${.08*(1-d/120)})`;ctx.stroke()}
+    })
+  });
+  requestAnimationFrame(animate)
+}
+animate();
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');
+    e.target.querySelectorAll('.skill-fill').forEach(bar=>{bar.style.width=bar.dataset.w})
+  }})
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
